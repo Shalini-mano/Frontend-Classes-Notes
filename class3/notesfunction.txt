@@ -1,0 +1,7 @@
+function in javascript is a reusable block of code that performs a spcific task 
+functions help us to reuse the code, reduce the repeititon and organize the logic, makes the program easier to maintain 
+
+
+function functionNamd(){
+
+}

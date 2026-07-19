@@ -1,0 +1,8 @@
+DOM => Doucment object model which is tree strucutre used to manipulate the HTML elements
+
+selec the elements
+change the content 
+change the styles 
+add the classes 
+create elemetns 
+delete elements

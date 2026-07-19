@@ -1,0 +1,8 @@
+React is the javascript library for builidng the user interface especially SINGLE PAGE APPlications 
+
+Before react... developers used the javascript to directly manipulate the DOM...
+====Peformance issues
+==== DOM manipulations becomes complex 
+
+
+React...provides the SPA, Virtual DOM, fast Peformance, 

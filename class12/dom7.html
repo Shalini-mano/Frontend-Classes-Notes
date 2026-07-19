@@ -1,0 +1,19 @@
+<div class="card">Laptop</div>
+<div class="card">Mobile</div>
+<div class="card">AC</div>
+
+<button onclick="hightLightCards()">
+    Cards Highlight
+</button>
+
+<script>
+    function hightLightCards() {
+        const cards = document.querySelectorAll(".card");
+        for (let i = 0; i < cards.length; i++) {
+            cards[i].style.backgroundColor = "blue";
+            cards[i].style.color = "white";
+            cards[i].style.margin = "20px";
+
+        }
+    }
+</script>

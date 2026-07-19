@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Big Tailwind Website</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-16">
+
+                <h1 class="text-3xl font-bold text-orange-500">
+                    TailwindPro
+                </h1>
+
+                <ul class="hidden md:flex gap-8 font-medium">
+                    <li><a href="#home" class="hover:text-orange-500">Home</a></li>
+                    <li><a href="#about" class="hover:text-orange-500">About</a></li>
+                    <li><a href="#services" class="hover:text-orange-500">Services</a></li>
+                    <li><a href="#gallery" class="hover:text-orange-500">Gallery</a></li>
+                    <li><a href="#contact" class="hover:text-orange-500">Contact</a></li>
+                </ul>
+
+                <button
+                    class="bg-orange-500 text-white px-5 py-2 rounded-lg hover:bg-orange-600">
+                    Get Started
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="h-screen bg-cover bg-center flex items-center"
+        style="background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600');">
+
+        <div class="bg-black/60 w-full h-full flex items-center">
+            <div class="max-w-7xl mx-auto px-6 text-white">
+
+                <h1 class="text-6xl font-bold mb-6">
+                    Build Modern Websites
+                </h1>
+
+                <p class="text-xl max-w-2xl mb-8">
+                    Create stunning responsive websites with Tailwind CSS and modern UI components.
+                </p>
+
+                <button
+                    class="bg-orange-500 px-8 py-4 rounded-lg text-lg hover:bg-orange-600">
+                    Explore More
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+                    alt=""
+                    class="rounded-xl shadow-xl">
+
+                <div>
+
+                    <h2 class="text-5xl font-bold mb-6">
+                        About Our Company
+                    </h2>
+
+                    <p class="text-gray-600 text-lg leading-8">
+                        We design beautiful digital experiences for startups,
+                        businesses, and enterprises. Our mission is to create
+                        responsive and scalable web applications.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="bg-gray-100 py-24">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h2 class="text-5xl font-bold text-center mb-16">
+                Our Services
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">Web Development</h3>
+                    <p class="text-gray-600">
+                        Build fast and responsive websites.
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">UI/UX Design</h3>
+                    <p class="text-gray-600">
+                        Modern interfaces with better user experience.
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">SEO Marketing</h3>
+                    <p class="text-gray-600">
+                        Increase traffic and improve rankings.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="bg-orange-500 py-20 text-white">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+
+                <div>
+                    <h2 class="text-5xl font-bold">500+</h2>
+                    <p>Projects</p>
+                </div>
+
+                <div>
+                    <h2 class="text-5xl font-bold">200+</h2>
+                    <p>Clients</p>
+                </div>
+
+                <div>
+                    <h2 class="text-5xl font-bold">50+</h2>
+                    <p>Countries</p>
+                </div>
+
+                <div>
+                    <h2 class="text-5xl font-bold">10+</h2>
+                    <p>Years</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h2 class="text-5xl font-bold text-center mb-16">
+                Gallery
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+                    class="rounded-xl shadow-lg h-72 w-full object-cover">
+
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"
+                    class="rounded-xl shadow-lg h-72 w-full object-cover">
+
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+                    class="rounded-xl shadow-lg h-72 w-full object-cover">
+
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800"
+                    class="rounded-xl shadow-lg h-72 w-full object-cover">
+
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800"
+                    class="rounded-xl shadow-lg h-72 w-full object-cover">
+
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800"
+                    class="rounded-xl shadow-lg h-72 w-full object-cover">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-gray-100 py-24">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h2 class="text-5xl font-bold text-center mb-16">
+                Testimonials
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <p class="mb-4">
+                        Amazing service and outstanding support.
+                    </p>
+                    <h4 class="font-bold">John Smith</h4>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <p class="mb-4">
+                        Professional team and excellent quality.
+                    </p>
+                    <h4 class="font-bold">Sarah Wilson</h4>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <p class="mb-4">
+                        Highly recommended for modern web solutions.
+                    </p>
+                    <h4 class="font-bold">David Brown</h4>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24">
+
+        <div class="max-w-4xl mx-auto px-6">
+
+            <h2 class="text-5xl font-bold text-center mb-12">
+                Contact Us
+            </h2>
+
+            <form class="bg-white p-10 rounded-xl shadow-xl space-y-6">
+
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    class="w-full border p-4 rounded-lg">
+
+                <input
+                    type="email"
+                    placeholder="Your Email"
+                    class="w-full border p-4 rounded-lg">
+
+                <textarea
+                    rows="5"
+                    placeholder="Message"
+                    class="w-full border p-4 rounded-lg"></textarea>
+
+                <button
+                    class="bg-orange-500 text-white px-8 py-4 rounded-lg hover:bg-orange-600">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-10">
+
+        <div class="max-w-7xl mx-auto px-6 text-center">
+
+            <h2 class="text-3xl font-bold mb-4">
+                TailwindPro
+            </h2>
+
+            <p>
+                © 2026 All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

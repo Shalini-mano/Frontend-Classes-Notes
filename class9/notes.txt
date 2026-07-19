@@ -1,0 +1,29 @@
+html5, css/css3, RWD, tailwind css, javascript, advanced javascript, react, advanced react, github,
+tools npm node, vs code 
+
+
+Responsive web Design
+==================================
+Resposive Design means creating websites that automatcially adujust and look good on
+mobiles phones
+tables 
+laptops 
+desktop screens
+tvs
+
+
+========================
+
+Device          width
+======================
+mobile Small    0px to 320px
+mobile meduim   321px to 480px
+mobile large    481px to 767px
+tablet          768px to 1024px
+laptop          1025px to 1200px
+desktop         1201px to 1399px
+large desktop   1400px..........
+
+
+
+@media(min-width: 768px) and (max-width: 1024px)... apply the styles only b/w 768px to 1024px

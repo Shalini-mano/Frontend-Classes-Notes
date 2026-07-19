@@ -1,0 +1,15 @@
+HTML -> HYPERTEXT MARKUP LANGUAGE 
+
+HYPERTEXT...
+MARKUP ...
+LANGUAGE
+
+document driven.. if we wanted to show the text to the user / some content we are going use HTML
+
+index.html =? 
+
+
+html4 and html5
+
+html4 -> is a casesensitive and we have to follow some rules 
+html5 -> <!DOCTYPE html> we are using htmlm it will work in all the browsers

@@ -1,0 +1,96 @@
+<!-- inline event handling HTML -->
+<button onclick="showMessage()">
+    Click
+</button>
+
+<script>
+    function showMessage() {
+        alert("Hello how are you going by flight how is the day")
+    }
+</script>
+
+
+<!-- use the DOM event properties -->
+
+<button id="btn">Click ME</button>
+
+<script>
+    const button = document.getElementById("btn");
+    button.onclick = function () {
+        alert("dom way of using events")
+    }
+
+     button.onclick = function () {
+        alert("venkat")
+    }
+</script>
+
+
+<!-- using addEventListener() -->
+
+
+
+<button id="btn1">
+    Click ME
+</button>
+
+<script>
+    const button1 = document.getElementById("btn1");
+    button1.addEventListener("click", function () {
+        alert("Payment is processing")
+    })
+
+    button1.addEventListener("click", function () {
+        alert("Payment still process please wait")
+    })
+
+    button1.addEventListener("click", function () {
+        alert("Please dont refresh the page untill the payment done")
+    })
+
+    button1.addEventListener("click", function () {
+        alert("Payment is processed")
+    })
+
+    button1.addEventListener("click", function () {
+        alert("Payment is DONE")
+    })
+</script>
+
+
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNubLmqdOK9pZWU-2IiD20cuSIdUUDi9-NvQ&s" id = "photo">44
+
+<script>
+    const photo = document.getElementById("photo");
+    photo.addEventListener("dblclick", function() {
+        alert("post is liked")
+    })
+</script>
+
+
+
+<div id = "box">Something</div>
+
+<script>
+    const box = document.getElementById("box");
+
+    box.addEventListener("mousedown", function() {
+        alert("hellooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo")
+    })
+</script>
+
+
+
+<select id = "menu">
+    <option>Idly sambar</option>
+    <option>Dosa</option>
+    <option>puri</option>
+</select>
+
+<script>
+    const menu = document.getElementById("menu");
+    menu.addEventListener("change", function() {
+        console.log("Menu changed")
+    })
+</script>

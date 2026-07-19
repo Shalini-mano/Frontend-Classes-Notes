@@ -1,0 +1,37 @@
+JSON => Javascript object notation 
+JSON supports the followind data types
+
+string  =>"venkat"
+number => 100
+boolean => true
+array => [1, 2, 3]
+object => {"name": "ram"}
+null => null 
+
+{
+    "username": "Joseph vijay", 
+    "age": 45,
+    "rating": 4.5,
+    "isCM": true,
+    "skills": ["actor", "artist", "director", "politics],
+    "address": {
+        "city": "chennai",
+        "state": "Tamil nadu", 
+        "pincode": 647474
+    },
+    "middlename": null
+}
+
+
+JSON: 
+->keys must have double quotes 
+->only data
+->used for the data transfer 
+->string format 
+
+
+Javascript Object: 
+-> quotes are optional
+-> can contain functions
+-> used inside the Javascript
+-> object format

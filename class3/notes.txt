@@ -1,0 +1,8 @@
+// scope..wher the variable can be accessed in the code, scope controls the visibility and lifetime varaibles, functions and objects
+
+// glboal scope, function scope, block scope, lexical scope, local scope
+
+// global scope: variable declared outsie of all the functions and blocks => global scope variable 
+
+// global scope.. variable can be access from anywehere in the program
+

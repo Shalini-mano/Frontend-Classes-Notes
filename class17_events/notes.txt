@@ -1,0 +1,82 @@
+in js events are actions that happen in the browser and can be handled using the event listeners
+
+click .... user clicks an elements
+dblClick ... user double clicks an element
+mouseDown .... mouse button is preseed 
+mouseUP... when the mouste buttons is released 
+mouseMOve.... when the mouvse moves over an elements 
+mouseOver
+mouseOut 
+mouseEnter
+mouseLeave 
+
+
+Keyboard events
+================
+keydown
+keyyp
+keypress
+
+
+formEvents
+==========
+submit
+reset
+change
+input
+focus 
+blur 
+slect 
+invalid
+
+
+
+window events
+=====================
+load
+unload
+resize
+scroll
+error
+
+
+clipboard events
+=================
+copy 
+cut 
+paste
+
+
+drag and drop events
+======================
+drag
+dragstart
+dragend
+dragenter
+dragover
+drop
+
+
+
+touch events
+==============
+touchStart
+touchmove
+touchend
+
+
+
+media events
+===================
+play
+pause
+ended
+volumeChange
+
+
+animation events
+=============
+trasnitionStart
+transitionEnd
+
+

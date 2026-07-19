@@ -1,0 +1,107 @@
+what is css
+why do we use css 
+what are the advantages of css
+what are the different types of css 
+what is inline, internal and exteral css 
+what is precedenc of css 
+what is universal selector 
+what is group selector 
+which css has the highet priority 
+what are css selectors 
+what is class selector 
+what is ID selector 
+diff b/w class and ID
+what are the combinators in css 
+descendent selector, general sibling selector, child selector, adjacent sibling selector
+what are pseudo classes and name few 
+what are the pseudo elements and name few 
+diff b/w html and css 
+can we use muliple classes on one element
+can we use muliple id on one element
+can muliple elements have the same class?
+can muliple elements have the same ID
+what is the css BOX model 
+what are the parts of the box model 
+what is margin, padding and diffeence b/w them 
+what is border 
+diff b/w content-box and border-box 
+what is overflow 
+what are the different properties of overflow 
+expalin overflow: hidden, scroll and auto etc 
+what are the media queries 
+syntax for the MQ 
+different breakpoints for the MQ 
+what is meant by mobile first appraoch 
+what is disply property 
+diff b/w block and inline elements 
+diff b/w block ,inline and inline-block elements 
+what is display:none 
+what is visibility: hidden 
+what are the poisitons 
+diff b/w static and relative 
+diff b/w relative and absolute 
+diff b/w absolute and fixed
+diff b/w sticky and fixed 
+what is z-index 
+what is stacking context 
+what is float 
+what is clear 
+what is flexbox 
+why use flexbox 
+what is display: flex 
+what are the differnt properties in flexbox 
+what is flex-direction , flex-wrap, justify-content, align-items 
+diff b/w gap and margin 
+when should we use flexbox 
+what is CSS GRID   
+diff b/w flexbox and grid 
+what are grid-template-columns 
+what is responsive web design 
+diff b.w max-width and min-width 
+what is calc() function 
+what is css specifcity
+what is !important 
+diff b/w transition and transforms 
+what is css animations 
+when should we use !important 
+when should !important be avoided 
+how do we center a div horizontally and vetically 
+how to create the responsive navbar 
+how do we implement dark mode using css 
+how do we handle browser compatibility 
+how do we optimize css for the large applications 
+what is BEM naming 
+wht is scss 
+what is css cascade 
+what is the order of precedence in css 
+what is CSS inheritance 
+can pseduo elemetns be nested 
+what is "content" property
+when should we use grid instead of flexbox 
+when should we use flexbox instead of grid 
+can flexbox and grid be used together 
+what causes repaint 
+how to create css only dropdowns 
+what is column layout and its propeties 
+what is css gradients and how to apply muliple colors in css 
+what are differnt background properties in css3
+what is RWD
+name few text properties in css
+how to create tables and apply styles in css 
+
+
+
+
+html5 
+css/css3
+RWD
+tailwind css
+javascript
+es6 (advanced js)
+react 
+advanced react 
+rest api 
+github 
+
+
+

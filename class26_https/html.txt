@@ -1,0 +1,60 @@
+what is HTML 
+what is difference html4 vs html5
+what is the purpose of !doctype in html 
+what are the HTML elements
+what are the HTML tags
+difference b/w block and inline elements 
+what is semantics in html and its main benifits 
+name few semantic elements in html 
+what is the difference b/w id and class 
+what is the purpose of "target" attribute
+what are html media elements
+what is lazy loading in html 
+what are different html lits
+how to create tables 
+diff b/w colspan and rowspan 
+what are html form attributes
+what are html form input elements
+what are html input types
+diff b/w select and datalist 
+diff b/w radio and checkbox 
+what are the new features in html5 
+diff svg and canvas 
+what are the web storage apis
+diff b/w cookie, local storage and session storage
+what are meta tags
+what is the importance of viewport meta tag 
+what is iframe
+create the login page 
+create the register page 
+what are SSE 
+what are the formatting tags in html 
+how to display pdf in html 
+what is object media element 
+what is embed media element 
+what are ARIA attributes, why they are used
+what picture tag
+what is rendering process of an webpage 
+what is differnce b/w parsing and rendering
+what is differnce b.w aync and defer 
+what is the purpose of noscript 
+can we have multiple header sematic element in the give page 
+how to imporve the SEO 
+what happens if javascript is disbled in the browser 
+when we should use async 
+when we should use defer
+what is the purpose of charset meta tag 
+what are depcreated html tags 
+what is the diff b/w html and DOM 
+what are the best practices for writing clean HTML code 
+what is the purpose of autocomplete, autofocus, requried, readonly, disabled in html 
+what is the importance of "alt" 
+name some inline elements 
+name some block elements 
+diff b/w img and picture tag 
+what are html5 form validation attributes 
+what is drap and drop api 
+what are web storage api's 
+what is CSSOM 
+what is render tree 
+address, details, header, footer, nav, main, figure, figcaption, etc 

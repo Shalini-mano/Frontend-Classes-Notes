@@ -1,0 +1,4 @@
+when i run the react app in the browser, first file which will be loading is index.html 
+
+index.html -> id =>index.js => 
+const root = ReactDOM.createRoot(document.getElementById('venkat')); and then it will render the component in the browser

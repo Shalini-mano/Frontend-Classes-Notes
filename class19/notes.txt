@@ -1,0 +1,16 @@
+index.html
+main.js
+style.css..
+
+
+===========================
+we dont not any html FILE,
+
+JSX => Javascript XML (html + JS) JSX
+
+
+1) function name should start with capital letter
+2) we should have atleast one parent element, inside we should all the elements
+3) fragment is nothing but adding elements inside <> </>
+4) we should close elements with the closing tag, self closing
+5) it will show only strings and numbers, 

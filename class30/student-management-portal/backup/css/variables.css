@@ -1,0 +1,70 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── GUVI HCL exact brand palette ── */
+  --primary:        #6729FF;
+  --primary-end:    #8A5CFF;
+  --primary-dark:   #5B1EF0;
+  --primary-light:  #F0EBFF;
+  --primary-mid:    #7C3AFF;
+  --primary-glow:   rgba(103, 41, 255, 0.18);
+
+  /* Sidebar — deep GUVI purple */
+  --sidebar-bg:     #12054B;
+  --sidebar-hover:  rgba(103, 41, 255, 0.25);
+  --sidebar-active: rgba(103, 41, 255, 0.90);
+  --sidebar-text:   #B8A9E0;
+  --sidebar-label:  #6A5897;
+
+  /* GUVI accent green */
+  --green:          #0AD652;
+  --green-dark:     #07B544;
+  --green-light:    #E6FFF2;
+
+  /* Semantic */
+  --warning:        #F59E0B;
+  --danger:         #EF4444;
+  --info:           #3B82F6;
+  --orange:         #FF6B35;
+
+  /* Surface */
+  --bg:             #F6F7FB;
+  --card:           #FFFFFF;
+  --text:           #0A0F14;
+  --muted:          #6B7280;
+  --border:         #E4E8EC;
+  --border-2:       #D1D5DB;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 3px rgba(10,15,20,.06);
+  --shadow-sm: 0 2px 8px rgba(10,15,20,.08);
+  --shadow-md: 0 4px 20px rgba(10,15,20,.10);
+  --shadow-lg: 0 12px 40px rgba(10,15,20,.14);
+
+  /* Geometry */
+  --radius:    10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Dimensions */
+  --sidebar-w:  260px;
+  --header-h:   66px;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Google Fonts — Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');

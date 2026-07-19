@@ -1,0 +1,2 @@
+Props... passing data from the parent component to child component..
+means sending information from a parent compoent to child component

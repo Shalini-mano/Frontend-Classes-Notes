@@ -1,0 +1,42 @@
+npm =? node package manager for the nodejs
+
+nodejs is the APPlication which used to develop both FE and BE applications
+
+NPM => helps the developers 
+-> to install the packages
+-> manage the dependecies 
+-> run scripts 
+-> update the packages 
+-> remove the packages
+
+
+What is the package... package is the reusable code created by another developers
+
+
+Package               purpose
+================================
+react                 build UI
+typescript            to create the ts code
+
+
+
+==================================================
+package.json
+
+package.json configuration file which is the heart of any applications
+
+project name, version, dependencies,
+
+
+
+node_modules
+==========================
+when the packages are installed, a folder will be created "node_modules"..contains all the packages folders
+
+package-lock.json
+=================================
+locks the exact package versions
+
+
+npm
+npx

@@ -1,0 +1,49 @@
+<!-- trasform, trasitions -->
+
+<!-- transform is used to change the shape, position, size, 
+ angle of the element without effecting the noramal document flow
+ 
+translate()... moves elemenet 
+translateX()...moves horizontally
+translateY()... moves vertically
+translateZ()... moves in z -axis
+rotate()... rotate element 
+rotateX(), y, z
+scale()... increae/decrase size
+skew().. skews elements 
+-->
+
+<style>
+    .notification {
+        width: 250px;
+        background-color: crimson;
+        color: white;
+        font-size: 22px;
+        padding: 20px;
+        transform: translate(100px, 50px);
+        transform: rotate(45deg);
+        transform: scale(1.1);
+        transform: skew(-20deg);
+    }
+    
+    button {
+        padding: 20px 40px;
+        border: none;
+        background-color: teal;
+        color: white;
+        }
+    button:hover {
+        transform: scale(1.2) rotate(5deg) translate(-10px);
+    }
+</style>
+
+
+
+<div class="notification">
+    50% OFF SALE
+</div>
+<hr />
+
+<button>
+    BUY NOW
+</button>

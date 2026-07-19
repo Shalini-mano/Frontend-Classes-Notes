@@ -1,0 +1,93 @@
+<style>
+    .active {
+        background-color: firebrick;
+        color: white;
+        padding: 20px;
+        border: 5px solid green;
+    }
+</style>
+
+<div id="card">
+    Produt Card
+</div>
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx-SfzikhR2Xc7K_zwJEPObbGJ9TxD68OcwA&s" id="photo">
+
+<img src="./image1.png" id="photo1">
+
+<button onclick="addClass()">
+    Add Style
+</button>
+
+<button onclick="removeClass()">
+    Remove Style
+</button>
+
+<button onclick="toggleClass()">
+    Add/Remove
+</button>
+
+
+<button onclick="changeImage()">
+    Change image
+</button>
+
+<button onclick="toggleImage()">
+    Toggle image
+</button>
+
+
+<button onclick="toggleImage1()">
+    Toggle image
+</button>
+
+
+
+<script>
+
+    function addClass() {
+        const card = document.getElementById("card");
+        card.classList.add("active");
+
+    }
+
+    function removeClass() {
+        const card = document.getElementById("card");
+        card.classList.remove("active");
+
+    }
+
+    function toggleClass() {
+        const card = document.getElementById("card");
+        card.classList.toggle("active");
+
+    }
+
+    function changeImage() {
+        const photo = document.getElementById("photo");
+        photo.src = "https://image-processor-storage.s3.us-west-2.amazonaws.com/images/3cf61c1011912a2173ea4dfa260f1108/halo-of-neon-ring-illuminated-in-the-stunning-landscape-of-yosemite.jpg";
+
+    }
+
+    function toggleImage() {
+        const photo = document.getElementById("photo");
+
+        if (photo.style.display === "none") {
+            photo.style.display = "block"
+        } else {
+            photo.style.display = "none"
+        }
+
+    }
+
+    function toggleImage1() {
+        const photo = document.getElementById("photo");
+
+       if(photo.src.includes("image1.png")){
+        photo.src = "image2.png"
+       } else {
+        photo.src = "image1.png"
+       }
+
+    }
+</script>

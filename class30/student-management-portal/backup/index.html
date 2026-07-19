@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUVI HCL — Student Management Portal</title>
+
+  <!-- GUVI HCL styles -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- jsPDF + AutoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ════════════════════════════════════════
+     SIDEBAR  —  GUVI HCL deep-purple
+════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+
+  <!-- Logo -->
+  <div class="sidebar-logo" style="cursor:pointer" onclick="window.location.reload()">
+    <img class="sidebar-logo-img"
+         src="https://www.guvi.in/assets/CPYoUJqK-hcl-guvi.webp"
+         alt="GUVI HCL"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+    <div class="logo-mark" style="display:none">
+      <svg viewBox="0 0 40 40" width="40" height="40">
+        <defs><linearGradient id="lgMark" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6729FF"/>
+          <stop offset="100%" stop-color="#8A5CFF"/>
+        </linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#lgMark)"/>
+        <text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900"
+              fill="white" font-family="Inter,Segoe UI,sans-serif">G</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <!-- Student-only nav (hidden by default, shown when role=student) -->
+    <div class="nav-section student-only" style="display:none">
+      <div class="nav-label">My Learning</div>
+      <div class="nav-item" onclick="navigate('student-dashboard', this)">
+        <span class="icon">📊</span> My Dashboard
+      </div>
+      <div class="nav-item" onclick="navigate('grades', this)">
+        <span class="icon">📝</span> My Grades
+      </div>
+      <div class="nav-item" onclick="navigate('attendance', this)">
+        <span class="icon">✅</span> My Attendance
+      </div>
+      <div class="nav-item" onclick="navigate('cards', this)">
+        <span class="icon">🪪</span> My ID Card
+      </div>
+    </div>
+
+    <!-- Admin-only nav -->
+    <div class="nav-section admin-only">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" onclick="navigate('dashboard', this)">
+        <span class="icon">📊</span> Dashboard
+      </div>
+    </div>
+
+    <div class="nav-section admin-only">
+      <div class="nav-label">Students</div>
+      <div class="nav-item" onclick="navigate('students', this)">
+        <span class="icon">👨‍🎓</span> All Students
+      </div>
+      <div class="nav-item" onclick="navigate('cards', this)">
+        <span class="icon">🪪</span> ID Cards
+      </div>
+    </div>
+
+    <div class="nav-section admin-only">
+      <div class="nav-label">Academics</div>
+      <div class="nav-item" onclick="navigate('grades', this)">
+        <span class="icon">📝</span> Grade Report
+      </div>
+      <div class="nav-item" onclick="navigate('attendance', this)">
+        <span class="icon">✅</span> Attendance
+      </div>
+    </div>
+
+    <!-- Shared nav -->
+    <div class="nav-section">
+      <div class="nav-label">Placements</div>
+      <div class="nav-item" onclick="navigate('placements', this)">
+        <span class="icon">🏢</span> Companies
+        <span class="nav-badge">NEW</span>
+      </div>
+    </div>
+
+    <div class="nav-section admin-only">
+      <div class="nav-label">System</div>
+      <div class="nav-item" onclick="navigate('settings', this)">
+        <span class="icon">⚙️</span> Settings
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar user -->
+  <div class="sidebar-user">
+    <div class="s-avatar" id="sAvatar">AD</div>
+    <div>
+      <div class="s-name" id="sName">Admin User</div>
+      <div class="s-role" id="sRole">Super Administrator</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════
+     MAIN
+════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+    <div class="header-breadcrumb">
+      <div class="header-title" id="headerTitle">Dashboard</div>
+      <div class="header-sub" id="headerSub">GUVI HCL Student Management System</div>
+    </div>
+
+    <div class="header-search">
+      <span style="font-size:14px;color:#BBC3CE;">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Search students…"
+             oninput="handleGlobalSearch(this.value)" />
+    </div>
+
+    <div class="header-actions">
+      <div class="icon-btn" title="Messages">
+        💬
+      </div>
+      <div class="icon-btn notif-btn" title="Notifications" onclick="SMP.app.toggleNotif(event)">
+        🔔
+        <span class="notif-dot" id="notifDot"></span>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="nd-head">
+            <div style="display:flex;align-items:center;">
+              <span class="nd-head-title">Notifications</span>
+              <span class="nd-head-count" id="notifCount">3</span>
+            </div>
+            <button class="nd-clear" onclick="SMP.app.markAllRead(event)">Mark all read</button>
+          </div>
+          <div class="nd-list">
+            <div class="nd-item unread" onclick="SMP.utils.toast('5 new enrollments today','info')">
+              <div class="ndi-icon ndi-green">✅</div>
+              <div><div class="ndi-text">5 new students enrolled today</div><div class="ndi-time">2 minutes ago</div></div>
+            </div>
+            <div class="nd-item unread" onclick="SMP.utils.toast('Monthly report ready','info')">
+              <div class="ndi-icon ndi-blue">📊</div>
+              <div><div class="ndi-text">Monthly report is ready for review</div><div class="ndi-time">1 hour ago</div></div>
+            </div>
+            <div class="nd-item unread" onclick="navigate('attendance',document.querySelectorAll('.nav-item')[4])">
+              <div class="ndi-icon ndi-orange">⚠️</div>
+              <div><div class="ndi-text">3 students have low attendance</div><div class="ndi-time">3 hours ago</div></div>
+            </div>
+            <div class="nd-item" onclick="navigate('grades',document.querySelectorAll('.nav-item')[3])">
+              <div class="ndi-icon ndi-purple">🏆</div>
+              <div><div class="ndi-text">Grade A achievers report updated</div><div class="ndi-time">Yesterday</div></div>
+            </div>
+            <div class="nd-item">
+              <div class="ndi-icon ndi-red">📋</div>
+              <div><div class="ndi-text">Semester exams scheduled next week</div><div class="ndi-time">2 days ago</div></div>
+            </div>
+          </div>
+          <div class="nd-footer">
+            <button onclick="SMP.utils.toast('Notification center coming soon!','info')">View all notifications →</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-sm admin-only" id="btnAddStudent" onclick="SMP.modal.openAddModal()">
+        + Add Student
+      </button>
+
+      <div class="header-profile" onclick="SMP.app.toggleProfile(event)">
+        <div class="h-avatar" id="hAvatar">AD</div>
+        <div>
+          <div class="h-name" id="hName">Admin</div>
+          <div class="h-role" id="hRole">Administrator</div>
+        </div>
+        <span class="profile-chevron">▾</span>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="pd-info">
+            <div class="pd-avatar" id="pdAvatar">AD</div>
+            <div>
+              <div class="pd-name" id="pdName">Admin User</div>
+              <div class="pd-email" id="pdEmail">admin@guvihcl.com</div>
+            </div>
+          </div>
+          <div class="pd-divider"></div>
+          <div class="pd-item admin-only" onclick="event.stopPropagation();window.navigate('settings',document.querySelector('.nav-section.admin-only:last-of-type .nav-item'))">
+            <span>⚙️</span> Settings
+          </div>
+          <div class="pd-item" onclick="event.stopPropagation();SMP.utils.toast('Profile editor coming soon!','info')">
+            <span>👤</span> View Profile
+          </div>
+          <div class="pd-item admin-only" onclick="event.stopPropagation();SMP.export.toPDF()">
+            <span>📊</span> Export Report
+          </div>
+          <div class="pd-divider"></div>
+          <div class="pd-item pd-logout" onclick="event.stopPropagation();SMP.auth.logout()">
+            <span>🚪</span> Sign Out
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Content ── -->
+  <div class="content">
+
+    <!-- ══════════════════════════════
+         DASHBOARD
+    ══════════════════════════════ -->
+    <section class="page active" id="page-dashboard">
+
+      <!-- Hero -->
+      <div class="dash-hero">
+        <img class="hero-bg-img"
+             src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80&auto=format&fit=crop"
+             alt="Students" loading="lazy"
+             onerror="this.style.display='none'" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content" id="guviBanner"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- Quick Actions -->
+      <div class="quick-section">
+        <div class="section-header" style="margin-bottom:14px">
+          <div>
+            <div class="section-title">Quick Actions</div>
+            <div class="section-sub">Common tasks at a glance</div>
+          </div>
+        </div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+
+      <!-- Row 1 : Bar + Status Donut -->
+      <div class="dash-charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Students by Class</div>
+              <div class="chart-subtitle">Current enrollment per class</div>
+            </div>
+            <div class="chart-icon">📚</div>
+          </div>
+          <div class="chart-body">
+            <canvas id="chartClassBar" height="115"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Status Distribution</div>
+              <div class="chart-subtitle">Click to filter students</div>
+            </div>
+            <div class="chart-icon">🎯</div>
+          </div>
+          <div class="chart-body donut-body">
+            <canvas id="chartStatusDonut"></canvas>
+          </div>
+          <div class="chart-click-hint">
+            <span>💡</span> Click segment or row to filter
+          </div>
+          <div id="statusLegend" class="chart-legend"></div>
+        </div>
+      </div>
+
+      <!-- Row 2 : Grade Donut + Enrollment Line -->
+      <div class="dash-charts-row equal">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Grade Distribution</div>
+              <div class="chart-subtitle">Click to drill down</div>
+            </div>
+            <div class="chart-icon">🏅</div>
+          </div>
+          <div class="chart-body donut-body">
+            <canvas id="chartGradeDonut"></canvas>
+          </div>
+          <div class="chart-click-hint">
+            <span>💡</span> Click to filter by grade
+          </div>
+          <div id="gradeLegend" class="chart-legend"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">Enrollment Trend</div>
+              <div class="chart-subtitle">New vs cumulative — last 6 months</div>
+            </div>
+            <div class="chart-icon">📈</div>
+          </div>
+          <div class="chart-body">
+            <canvas id="chartEnrollment" height="185"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent admissions -->
+      <div>
+        <div class="section-header">
+          <div>
+            <div class="section-title">Recent Admissions</div>
+            <div class="section-sub">Latest students enrolled</div>
+          </div>
+          <button class="btn btn-outline btn-sm"
+                  onclick="navigate('students', document.querySelectorAll('.nav-item')[1])">
+            View All →
+          </button>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Class</th>
+                  <th>Progress</th>
+                  <th>Marks</th>
+                  <th>Grade</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom panels: Announcements + Top Performers -->
+      <div class="dash-bottom-row">
+        <div class="card-panel">
+          <div class="panel-header"><span>📢</span> Announcements</div>
+          <div id="announcementsList" class="panel-body"></div>
+        </div>
+        <div class="card-panel">
+          <div class="panel-header"><span>🏆</span> Top Performers</div>
+          <div id="topPerformersList" class="panel-body"></div>
+        </div>
+      </div>
+
+      <!-- Academic Overview: Subject Performance + Class Enrollment -->
+      <div class="section-header" style="margin-top:28px">
+        <div>
+          <div class="section-title">Academic Overview</div>
+          <div class="section-sub">Subject performance and class enrollment breakdown</div>
+        </div>
+      </div>
+      <div class="dash-bottom-row" style="margin-top:14px">
+        <div class="card-panel">
+          <div class="panel-header"><span>📈</span> Subject Performance</div>
+          <div id="subjectPerfPanel" class="panel-body"></div>
+        </div>
+        <div class="card-panel">
+          <div class="panel-header"><span>🏫</span> Class Enrollment</div>
+          <div id="classEnrollPanel" class="panel-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         STUDENT DASHBOARD
+    ══════════════════════════════ -->
+    <section class="page" id="page-student-dashboard">
+      <!-- Hero -->
+      <div class="dash-hero">
+        <img class="hero-bg-img"
+             src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1400&q=80&auto=format&fit=crop"
+             alt="Learning" loading="lazy"
+             onerror="this.style.display='none'" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content" id="studentBanner"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" id="studentStatsGrid"></div>
+
+      <!-- Details + Rankings -->
+      <div class="dash-bottom-row" style="margin-top:8px">
+        <div class="card-panel">
+          <div class="panel-header"><span>👤</span> My Details</div>
+          <div id="studentDetailsPanel" class="panel-body"></div>
+        </div>
+        <div class="card-panel">
+          <div class="panel-header"><span>🏆</span> Class Rankings</div>
+          <div id="studentRankPanel" class="panel-body"></div>
+        </div>
+      </div>
+
+      <!-- Performance chart -->
+      <div style="margin-top:20px">
+        <div class="section-header">
+          <div>
+            <div class="section-title">My Performance</div>
+            <div class="section-sub">Your score compared to the class</div>
+          </div>
+        </div>
+        <div class="chart-card" style="margin-top:14px">
+          <div class="chart-body">
+            <canvas id="chartStudentPerf" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Performance + Announcements -->
+      <div class="dash-bottom-row" style="margin-top:20px">
+        <div class="card-panel">
+          <div class="panel-header"><span>📚</span> My Subject Performance</div>
+          <div id="studentSubjectPanel" class="panel-body"></div>
+        </div>
+        <div class="card-panel">
+          <div class="panel-header"><span>📢</span> Announcements</div>
+          <div id="studentAnnPanel" class="panel-body"></div>
+        </div>
+      </div>
+
+      <!-- Attendance Overview -->
+      <div style="margin-top:20px">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Attendance Overview</div>
+            <div class="section-sub">Your monthly attendance breakdown</div>
+          </div>
+        </div>
+        <div class="dash-charts-row equal" style="margin-top:14px">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-title">This Month</div>
+                <div class="chart-subtitle">Present vs Absent days</div>
+              </div>
+              <div class="chart-icon">✅</div>
+            </div>
+            <div class="chart-body donut-body">
+              <canvas id="chartStudentAtt"></canvas>
+            </div>
+            <div id="studentAttLegend" class="chart-legend"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-title">Monthly Trend</div>
+                <div class="chart-subtitle">Last 6 months attendance %</div>
+              </div>
+              <div class="chart-icon">📅</div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chartStudentMonthly" height="185"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         ALL STUDENTS
+    ══════════════════════════════ -->
+    <section class="page" id="page-students">
+      <div class="section-header">
+        <div>
+          <div class="section-title">All Students</div>
+          <div class="section-sub">Manage and view all enrolled students</div>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-outline-green btn-sm" onclick="SMP.export.toCSV()">
+            ⬇ Export CSV
+          </button>
+          <button class="btn btn-outline-red btn-sm" onclick="SMP.export.toPDF()">
+            📄 Export PDF
+          </button>
+          <button class="btn btn-primary" onclick="SMP.modal.openAddModal()">
+            + Add Student
+          </button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input class="filter-input" type="text" id="tableSearch"
+               placeholder="🔍 Search by name or ID…" oninput="SMP.students.renderTable()" />
+        <select class="filter-select" id="filterClass" onchange="SMP.students.renderTable()">
+          <option value="">All Classes</option>
+          <option>Class 9</option>
+          <option>Class 10</option>
+          <option>Class 11</option>
+          <option>Class 12</option>
+        </select>
+        <select class="filter-select" id="filterStatus" onchange="SMP.students.renderTable()">
+          <option value="">All Status</option>
+          <option>Active</option>
+          <option>Inactive</option>
+          <option>Pending</option>
+        </select>
+        <select class="filter-select" id="filterGrade" onchange="SMP.students.renderTable()">
+          <option value="">All Grades</option>
+          <option>A</option>
+          <option>B</option>
+          <option>C</option>
+          <option>D</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="clearFilters()">✕ Clear</button>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" onclick="SMP.students.sortBy('fName')">Student ↕</th>
+                <th class="sortable" onclick="SMP.students.sortBy('id')">ID ↕</th>
+                <th class="sortable" onclick="SMP.students.sortBy('class')">Class ↕</th>
+                <th>Subject</th>
+                <th class="sortable" onclick="SMP.students.sortBy('grade')">Grade ↕</th>
+                <th class="sortable" onclick="SMP.students.sortBy('marks')">Marks ↕</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <div class="table-info" id="tableInfo"></div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         ID CARDS
+    ══════════════════════════════ -->
+    <section class="page" id="page-cards">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Student ID Cards</div>
+          <div class="section-sub">Visual overview of enrolled students</div>
+        </div>
+        <div class="section-actions">
+          <input class="filter-input" type="text" id="cardSearch"
+                 placeholder="🔍 Search…" oninput="SMP.cards.renderCards()" />
+        </div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- ══════════════════════════════
+         GRADE REPORT
+    ══════════════════════════════ -->
+    <section class="page" id="page-grades">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Grade Report</div>
+          <div class="section-sub">Academic performance sorted by marks</div>
+        </div>
+        <div class="section-actions admin-only">
+          <button class="btn btn-outline-green btn-sm" onclick="SMP.export.toCSV()">⬇ Export CSV</button>
+          <button class="btn btn-outline-red btn-sm" onclick="SMP.export.toPDF()">📄 Export PDF</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr id="gradesHead">
+                <th>Student</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Progress</th>
+                <th>Grade</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="gradesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         ATTENDANCE
+    ══════════════════════════════ -->
+    <section class="page" id="page-attendance">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Attendance Tracker</div>
+          <div class="section-sub">Daily presence tracking per student</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Total Days</th>
+                <th>Attendance</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         PLACEMENTS
+    ══════════════════════════════ -->
+    <section class="page" id="page-placements">
+
+      <!-- Student academic profile (injected by placements.js for student role) -->
+      <div id="placementStudentProfile"></div>
+
+      <div class="placement-hero">
+        <div class="placement-hero-inner">
+          <div class="placement-tag">ALUMNI SUCCESS</div>
+          <h2 class="placement-title">Where Do Our Students Work?</h2>
+          <p class="placement-sub">Our graduates are hired by the world's most innovative companies.<br>Join 3,00,000+ alumni driving change across every industry.</p>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="placement-stats">
+        <div class="placement-stat">
+          <span class="ps-number">3,00,000+</span>
+          <span class="ps-label">Alumni Placed</span>
+        </div>
+        <div class="ps-divider"></div>
+        <div class="placement-stat">
+          <span class="ps-number">2,000+</span>
+          <span class="ps-label">Hiring Companies</span>
+        </div>
+        <div class="ps-divider"></div>
+        <div class="placement-stat">
+          <span class="ps-number">₹12 LPA</span>
+          <span class="ps-label">Avg Package</span>
+        </div>
+        <div class="ps-divider"></div>
+        <div class="placement-stat">
+          <span class="ps-number">94%</span>
+          <span class="ps-label">Placement Rate</span>
+        </div>
+      </div>
+
+      <!-- Marquee rows -->
+      <div class="placement-marquee-section">
+        <p class="marquee-label">Global Tech Leaders</p>
+        <div class="marquee-outer" id="marqueeRow1">
+          <div class="marquee-track" id="marqueeTrack1"></div>
+        </div>
+
+        <p class="marquee-label" style="margin-top:24px;">Indian IT Powerhouses</p>
+        <div class="marquee-outer" id="marqueeRow2">
+          <div class="marquee-track marquee-reverse" id="marqueeTrack2"></div>
+        </div>
+
+        <p class="marquee-label" style="margin-top:24px;">Product &amp; Startup Ecosystem</p>
+        <div class="marquee-outer" id="marqueeRow3">
+          <div class="marquee-track" id="marqueeTrack3"></div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="placement-testimonials">
+        <div class="testimonials-header">
+          <div class="placement-tag">STUDENT STORIES</div>
+          <h3 class="testimonials-title">What Our Alumni Say</h3>
+          <p class="testimonials-sub">Real stories from real students who transformed their careers</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="t-card">
+            <div class="t-quote">"</div>
+            <p class="t-text">GUVI HCL's curriculum completely changed my career. I went from a fresher to a Software Engineer at Google in just 6 months. The mentors are incredible and the support is unmatched.</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:#6729FF">AK</div>
+              <div>
+                <div class="t-name">Arun Kumar</div>
+                <div class="t-role">Software Engineer @ Google</div>
+              </div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="t-card">
+            <div class="t-quote">"</div>
+            <p class="t-text">The placement support at GUVI HCL is phenomenal. They prepared me for every interview and helped me land a role at TCS with a package I never imagined possible.</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:#0AD652">PR</div>
+              <div>
+                <div class="t-name">Priya Rajan</div>
+                <div class="t-role">Associate Consultant @ TCS</div>
+              </div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="t-card">
+            <div class="t-quote">"</div>
+            <p class="t-text">I was a mechanical engineer who wanted to switch to IT. GUVI HCL made that transition smooth. Within 3 months I joined Infosys as a Python Developer.</p>
+            <div class="t-author">
+              <div class="t-avatar" style="background:#3B82F6">MV</div>
+              <div>
+                <div class="t-name">Mohan Vijay</div>
+                <div class="t-role">Python Developer @ Infosys</div>
+              </div>
+              <div class="t-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="placement-cta">
+        <h3>Ready to join these companies?</h3>
+        <p>Start your learning journey with GUVI HCL today and get placed at your dream company.</p>
+        <button class="btn btn-primary" onclick="SMP.utils.toast('Enrollment coming soon!','info')">
+          🚀 Start Learning Now
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         SETTINGS
+    ══════════════════════════════ -->
+    <section class="page" id="page-settings">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Settings</div>
+          <div class="section-sub">Configure portal preferences</div>
+        </div>
+      </div>
+      <div class="settings-grid">
+
+        <!-- Profile Card -->
+        <div class="settings-card">
+          <div class="sc-title">👤 Admin Profile</div>
+          <div class="settings-profile-row">
+            <div class="settings-avatar-wrap">
+              <div class="settings-avatar">AD</div>
+              <div class="avatar-edit-btn" onclick="SMP.utils.toast('Avatar upload coming soon!','info')" title="Change photo">📷</div>
+            </div>
+            <div>
+              <div class="settings-admin-name">Admin User</div>
+              <div class="settings-admin-role">Super Administrator</div>
+              <div class="settings-admin-email">admin@guvihcl.com</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portal Preferences -->
+        <div class="settings-card">
+          <div class="sc-title">🏫 Portal Preferences</div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Portal Name</label>
+            <input class="form-control" id="settingsPortalName" value="GUVI HCL Student Portal" />
+          </div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Admin Name</label>
+            <input class="form-control" id="settingsAdmin" value="Administrator" />
+          </div>
+          <div class="form-group" style="margin-bottom:20px">
+            <label>Students per page</label>
+            <select class="form-control" id="settingsPerPage">
+              <option value="5">5</option>
+              <option value="8" selected>8</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()">💾 Save Preferences</button>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="settings-card">
+          <div class="sc-title">🔔 Notification Settings</div>
+          <div class="settings-toggle-row">
+            <span class="str-label">New Student Enrollment</span>
+            <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-toggle-row">
+            <span class="str-label">Low Attendance Alerts</span>
+            <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-toggle-row">
+            <span class="str-label">Grade Report Updates</span>
+            <label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-toggle-row">
+            <span class="str-label">Monthly Summary Email</span>
+            <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <button class="btn btn-outline" style="margin-top:16px;width:100%"
+                  onclick="SMP.utils.toast('Notification settings saved!','success')">
+            Save Preferences
+          </button>
+        </div>
+
+        <!-- Data Management -->
+        <div class="settings-card">
+          <div class="sc-title">🗂️ Data Management</div>
+          <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:18px;">
+            Export or manage your portal data below. Some actions cannot be undone.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="SMP.export.toCSV()" style="width:100%;text-align:left">
+              ⬇️ Export All Students (CSV)
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="SMP.export.toPDF()" style="width:100%;text-align:left">
+              📄 Export Full Report (PDF)
+            </button>
+            <button class="btn-danger-outline" onclick="confirmReset()">
+              🔄 Reset to Sample Data
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ════════════════════════════════════════
+     CHAT FLOATING BUTTON + PANEL
+════════════════════════════════════════ -->
+<button class="chat-fab" onclick="SMP.chat.open()" title="Chat with Support">
+  <span>💬</span>
+  <span class="chat-fab-badge" id="chatBadge">1</span>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <div class="chat-avatar">GH</div>
+      <div>
+        <div class="chat-name">GUVI HCL Support</div>
+        <div class="chat-status"><span class="chat-online-dot"></span> Online</div>
+      </div>
+    </div>
+    <button class="chat-close" onclick="SMP.chat.close()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick-replies">
+    <button class="chat-qr" onclick="SMP.chat.quickReply('View my grades')">📝 My Grades</button>
+    <button class="chat-qr" onclick="SMP.chat.quickReply('Check attendance')">✅ Attendance</button>
+    <button class="chat-qr" onclick="SMP.chat.quickReply('I need help')">❓ Help</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" class="chat-input"
+           placeholder="Type a message…"
+           onkeydown="SMP.chat.handleKey(event)" />
+    <button class="chat-send" onclick="SMP.chat.sendMessage()">➤</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ADD / EDIT MODAL
+════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="SMP.modal.closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Add New Student</div>
+      <button class="modal-close" onclick="SMP.modal.closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="studentForm" onsubmit="SMP.modal.saveStudent(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fName">First Name *</label>
+            <input class="form-control" id="fName" placeholder="First name" autocomplete="given-name" />
+            <span class="error-msg" id="fNameErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="lName">Last Name *</label>
+            <input class="form-control" id="lName" placeholder="Last name" autocomplete="family-name" />
+            <span class="error-msg" id="lNameErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input class="form-control" id="email" type="email" placeholder="student@guvi.in" autocomplete="email" />
+            <span class="error-msg" id="emailErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input class="form-control" id="phone" placeholder="+91 98765 43210" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="classVal">Class *</label>
+            <select class="form-control" id="classVal">
+              <option value="">Select Class</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+              <option>Class 11</option>
+              <option>Class 12</option>
+            </select>
+            <span class="error-msg" id="classErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select class="form-control" id="subject">
+              <option>Mathematics</option>
+              <option>Science</option>
+              <option>English</option>
+              <option>History</option>
+              <option>Computer Science</option>
+              <option>Physics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="marks">Marks (0–100)</label>
+            <input class="form-control" id="marks" type="number" min="0" max="100" placeholder="75" />
+          </div>
+          <div class="form-group">
+            <label for="status">Enrollment Status</label>
+            <select class="form-control" id="status">
+              <option>Active</option>
+              <option>Inactive</option>
+              <option>Pending</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input class="form-control" id="dob" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="roll">Roll Number</label>
+            <input class="form-control" id="roll" placeholder="e.g. 2024001" />
+          </div>
+          <div class="form-group full">
+            <label for="address">Address</label>
+            <input class="form-control" id="address" placeholder="Street, City, State" autocomplete="street-address" />
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="SMP.modal.closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="SMP.modal.saveStudent(event)">Save Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     DELETE CONFIRM MODAL
+════════════════════════════════════════ -->
+<div class="modal-overlay" id="deleteOverlay" onclick="SMP.modal.closeDeleteModal(event)">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <div class="modal-title">Delete Student</div>
+      <button class="modal-close" onclick="SMP.modal.closeDeleteModal()">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;padding:28px 26px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:#FEE2E2;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 18px;">🗑️</div>
+      <p style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">
+        Are you sure?
+      </p>
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.7;">
+        You are about to permanently delete<br>
+        <strong id="deleteStudentName" style="color:var(--primary)"></strong>.<br>
+        This action cannot be undone.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="SMP.modal.closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger"  onclick="SMP.modal.confirmDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════ -->
+<script src="js/auth.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/students.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/grades.js"></script>
+<script src="js/attendance.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/export.js"></script>
+<script src="js/placements.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  function clearFilters() {
+    ['tableSearch','filterClass','filterStatus','filterGrade'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.value = '';
+    });
+    var gs = document.getElementById('globalSearch'); if (gs) gs.value = '';
+    SMP.students.renderTable();
+  }
+</script>
+
+</body>
+</html>

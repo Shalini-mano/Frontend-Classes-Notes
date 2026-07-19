@@ -1,0 +1,166 @@
+what is javascript 
+what are the features of javascript
+is js is the library?
+is js is the programming language?
+what are the data types in javascript
+what is the difference b/w null and undefined 
+what is NaN
+what is undefined 
+what are primitive data types 
+what are non primitive data types 
+what is call by value 
+what is call by reference 
+what is deep copy 
+what is shallow copy 
+what is diff b/w == and ===
+what is type coercion 
+what is the typeof operator 
+what is the instanceof operator
+what are the variables 
+diff between var, let and const 
+can a const object be modified
+what is variable hoisting 
+what is the scope in javascript
+diff b/w global scope and local scope 
+what are operators in javascript
+what is optional chaining 
+what are spread and rest operator
+what is the function 
+diff b.w function declaration and function expression 
+what are arrow functions 
+what is an anonymous function 
+what is IIFE
+what is callback function 
+what is higher order function 
+what are pure functions 
+what are impure function 
+what is function currying 
+what is function compoistion 
+diff b/w while and do while 
+what are javascript conditoinals 
+what is diff b.w switch and if else 
+what is map 
+what is set 
+diff b/w map and set 
+what is fetch 
+what is axios 
+how do an api call using fetch 
+how do an api call using axios 
+diff b/w axios and fetch, syntax 
+what is object 
+how do we create an object 
+diff b/w dot notation and bracket notation 
+what is object destructing 
+what is array destructing
+what are array methods 
+diff b/w map() and foreach() 
+differnce b/w filter and find 
+what is reduce method 
+diff b/w slice and splice 
+what is 'this" keyword 
+how does "this" behave in normal functions 
+how does "this" behave in arrow functions
+what is implict binding 
+what is explict binding 
+what is diff b/w call, apply and bind
+what is call()
+what is apply()
+what is bind()
+what is object cloning 
+what is DOM 
+what is BOM 
+documentgetelementbyID, byclassname, bytagname, 
+diff b/w queryselector and queryselectorall 
+diff b/w documentbyclassaname and documentbytagname
+how to implement toggle using DOM
+diff b/w html DOm vs virtual DOM
+how we can create the new element 
+what is event bubbling 
+what is event capturing 
+what is event delegation 
+diff b/w preventDefault and stopProgation 
+what is synchronous programming 
+what is asynchronous programming
+what is event loop 
+what is call stack 
+what is call queue 
+what are callbacks 
+what is callback hell 
+what are promises 
+what are the promise state 
+diff b/w then(), catch(), and finally 
+what is execption handling
+what is differnce b/w promise and aysc/await
+what is promise.all
+what is promise.race
+what is fetch()
+what are template literals 
+what are modules 
+diff b/w eport default and named export 
+what are classes 
+what is symbol 
+what is BIGINT
+what are generators 
+what are iterators 
+what is promise chaining
+callback => callback hell => promise => promise chaining -> async/await => fetch
+what is prototype and prototype chaining 
+what are closures 
+why are closures useful 
+give real time example for closures 
+differnce b/w closure and scope 
+what is global scope
+what is local scope 
+what is lexcial scope 
+what is function scope 
+what are nested scopes 
+what is hoisting
+what is memoization 
+explain the javascript exectuion context
+what is object freezing 
+what is object sealing 
+differnce b/w object.assign and spread 
+what is object.create()
+what is object.entries()
+what is object.values()
+what is object.keys()
+how do we iterate thourgh an object 
+what is for loop 
+what is for of 
+what is for in 
+diff b/w for of and for in 
+what is diff b/w for loop and foreach loop
+what is event loop 
+diff b/w microtaks and macrotasks 
+what is callback queue 
+what mic microtask queue 
+what is local storage 
+diff b/w local storage and sesion storage 
+what are cookies 
+cookies vs local storage 
+what is fetch api 
+what is currying 
+what is memoization 
+what is debounding 
+what is throttiling 
+what is lazy loading 
+what is tree shaking 
+
+=============================================
+reverse the string 
+reverse the number 
+find the largest number in the given array 
+find the missing number in the given array 
+find the sum of numbers using reduce method 
+count the words 
+count the letters in the given sentance 
+merge two objects 
+sort an array of objects 
+implement debouce 
+implement throttle 
+find the 2nd largest number in the given array 
+find the 3rd largest number in the given array 
+find the duplicate numbers 
+how to update the value in the object without changing the orignal object 
+how to update the value of an array without changing the original array 
+

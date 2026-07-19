@@ -1,0 +1,9 @@
+
+
+http methods are used to communicate with the backend servers (REST API)
+
+Get => Read the data => display all the products
+POST => used to create the data or create the new resource/record => add new product / Add the new user / Register 
+PUT => Update the entire record => update entire product details
+patch => used to update the specific data => update only price => update only the address
+Delete => Remove data => delete the product 

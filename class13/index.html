@@ -1,0 +1,28 @@
+<script>
+
+    let training = {
+    title: "Javascript training",
+    
+    trainer: {
+        name: "venkat",
+        expereince: 5,
+    },
+
+    students: [
+        "ram",
+        "ravi"
+    ]
+};
+
+let updatedTraining = {
+    ...training,
+    trainer: {
+        ...training.trainer,
+        expereince: 10
+    },
+    students: [
+        ...training.students,
+        "david"
+    ]
+}
+</script>

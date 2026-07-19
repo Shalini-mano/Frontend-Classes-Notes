@@ -1,0 +1,51 @@
+Typescript is the superset of javascript that addes the static typing
+1) every js code is valid ts code
+2) ts will not understand by the browser...TS code is conveted or compiled into javascript before running in the browser or node js
+
+TS is the programming language dev by MS
+
+
+
+js
+======
+let age = 100;
+age = "hello";; //allowed
+error detection will happen at runtime
+type checking wil not happen
+
+
+
+
+ts
+======
+let age:number = 25;
+age = "hello"; //error
+error detection compile time
+Type checking will happen
+
+
+
+
+
+installation
+===================
+npm install typescript   
+
+
+check verison... npx tsc -v
+
+create the typescript config
+============================
+npx tsc --init
+
+
+
+
+
+2)==== to run the ts 
+npm install -D ts-node typescript
+
+then to run the ts... npx ts-node app.ts
+
+3) npm install -D tsx
+npx tsx main.ts

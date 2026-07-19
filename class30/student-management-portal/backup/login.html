@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUVI HCL — Sign In</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+<div class="login-wrap">
+
+  <!-- Left branding -->
+  <div class="login-left">
+    <img class="ll-logo" src="https://www.guvi.in/assets/CPYoUJqK-hcl-guvi.webp" alt="GUVI HCL"
+         onerror="this.style.display='none';document.getElementById('llFallback').style.display='flex'" />
+    <div class="ll-logo-fallback" id="llFallback">
+      <span class="ll-guvi">GUVI</span><span class="ll-hcl">HCL</span>
+    </div>
+    <h1 class="ll-title">Transform Your<br/>Learning Journey</h1>
+    <p class="ll-sub">Join 3,00,000+ students at GUVI HCL's world-class platform and launch your tech career.</p>
+    <div class="ll-features">
+      <div class="ll-feat"><span class="ll-feat-icon">🎓</span> Industry-aligned curriculum</div>
+      <div class="ll-feat"><span class="ll-feat-icon">🏢</span> 2,000+ hiring partners</div>
+      <div class="ll-feat"><span class="ll-feat-icon">📊</span> Real-time progress tracking</div>
+      <div class="ll-feat"><span class="ll-feat-icon">🌟</span> Expert-led live sessions</div>
+    </div>
+    <div class="ll-stats">
+      <div class="ll-stat"><div class="ll-stat-val">3L+</div><div class="ll-stat-lbl">Students</div></div>
+      <div class="ll-stat"><div class="ll-stat-val">2K+</div><div class="ll-stat-lbl">Companies</div></div>
+      <div class="ll-stat"><div class="ll-stat-val">94%</div><div class="ll-stat-lbl">Placement</div></div>
+    </div>
+  </div>
+
+  <!-- Right form -->
+  <div class="login-right">
+    <div class="login-card">
+
+      <!-- Role tabs -->
+      <div class="role-tabs">
+        <button class="role-tab active" id="tabAdmin" onclick="switchRole('admin')">🔐 Admin</button>
+        <button class="role-tab" id="tabStudent" onclick="switchRole('student')">🎓 Student</button>
+      </div>
+
+      <!-- Auth tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="atLogin" onclick="switchAuth('login')">Sign In</button>
+        <button class="auth-tab" id="atRegister" onclick="switchAuth('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="f-group">
+          <label>Email / Student ID</label>
+          <input class="f-ctrl" type="text" id="loginEmail" placeholder="admin@guvihcl.com or STU1001" required />
+        </div>
+        <div class="f-group">
+          <label>Password</label>
+          <div class="pwd-wrap">
+            <input class="f-ctrl" type="password" id="loginPassword" placeholder="Enter password" required />
+            <button type="button" class="pwd-eye" onclick="togglePwd('loginPassword',this)">👁</button>
+          </div>
+        </div>
+
+        <div class="login-hint" id="adminHint">
+          🔐 <strong>Admin demo:</strong> admin@guvihcl.com &nbsp;/&nbsp; Admin@123
+        </div>
+        <div class="login-hint" id="studentHint" style="display:none">
+          🎓 <strong>Student demo:</strong> Use Student ID (e.g. STU1001) &nbsp;/&nbsp; Student@123
+        </div>
+
+        <div id="demoWrap" style="display:none">
+          <div class="demo-wrap">
+            <div class="demo-title">Quick login — tap a student</div>
+            <div id="demoChips">Loading...</div>
+          </div>
+        </div>
+
+        <div class="login-err" id="loginErr" style="display:none"></div>
+
+        <button type="submit" class="btn-login">Sign In →</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" style="display:none" onsubmit="handleRegister(event)">
+        <div class="f-row">
+          <div class="f-group">
+            <label>First Name</label>
+            <input class="f-ctrl" type="text" id="regFirst" placeholder="First name" required />
+          </div>
+          <div class="f-group">
+            <label>Last Name</label>
+            <input class="f-ctrl" type="text" id="regLast" placeholder="Last name" required />
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Email Address</label>
+          <input class="f-ctrl" type="email" id="regEmail" placeholder="your@email.com" required />
+        </div>
+        <div class="f-group">
+          <label>Class</label>
+          <select class="f-ctrl" id="regClass">
+            <option>Class 9</option><option>Class 10</option>
+            <option selected>Class 11</option><option>Class 12</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Password</label>
+          <input class="f-ctrl" type="password" id="regPwd" placeholder="Min. 6 characters" required minlength="6" />
+        </div>
+        <div class="login-err" id="regErr" style="display:none"></div>
+        <button type="submit" class="btn-login">Create Account →</button>
+        <p class="reg-note">After registering, log in as a Student to view your dashboard.</p>
+      </form>
+
+      <div class="login-footer">© 2025 GUVI HCL Technologies. All rights reserved.</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+  var _role = 'admin', _auth = 'login';
+
+  function switchRole(r) {
+    _role = r;
+    document.getElementById('tabAdmin').classList.toggle('active', r==='admin');
+    document.getElementById('tabStudent').classList.toggle('active', r==='student');
+    document.getElementById('adminHint').style.display   = r==='admin'   ? '' : 'none';
+    document.getElementById('studentHint').style.display = r==='student' ? '' : 'none';
+    document.getElementById('demoWrap').style.display    = r==='student' ? '' : 'none';
+    if (r==='admin') {
+      document.getElementById('atRegister').style.display='none';
+      switchAuth('login');
+    } else {
+      document.getElementById('atRegister').style.display='';
+      loadDemoChips();
+    }
+  }
+
+  function switchAuth(a) {
+    _auth = a;
+    document.getElementById('atLogin').classList.toggle('active', a==='login');
+    document.getElementById('atRegister').classList.toggle('active', a==='register');
+    document.getElementById('loginForm').style.display    = a==='login'    ? '' : 'none';
+    document.getElementById('registerForm').style.display = a==='register' ? '' : 'none';
+  }
+
+  function togglePwd(id, btn) {
+    var inp = document.getElementById(id);
+    inp.type = inp.type==='password' ? 'text' : 'password';
+    btn.textContent = inp.type==='password' ? '👁' : '🔒';
+  }
+
+  function loadDemoChips() {
+    try {
+      var students = JSON.parse(localStorage.getItem('smp_students')||'[]');
+      var html = students.slice(0,6).map(function(s){
+        return '<button type="button" class="demo-chip" onclick="fillStudent(\''+s.id+'\')">'+s.id+' — '+s.fName+'</button>';
+      }).join('');
+      document.getElementById('demoChips').innerHTML = html || '<span style="font-size:12px;color:#999">No students yet — login as admin to add them.</span>';
+    } catch(e){}
+  }
+
+  function fillStudent(id) {
+    document.getElementById('loginEmail').value = id;
+    document.getElementById('loginPassword').value = 'Student@123';
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    var err = document.getElementById('loginErr');
+    err.style.display='none';
+    var res = SMP.auth.login(
+      document.getElementById('loginEmail').value,
+      document.getElementById('loginPassword').value,
+      _role
+    );
+    if (res.ok) { window.location.href='index.html'; }
+    else { err.textContent=res.error; err.style.display=''; }
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    var err = document.getElementById('regErr');
+    err.style.display='none';
+    var res = SMP.auth.register({
+      firstName: document.getElementById('regFirst').value,
+      lastName:  document.getElementById('regLast').value,
+      email:     document.getElementById('regEmail').value,
+      class:     document.getElementById('regClass').value,
+      password:  document.getElementById('regPwd').value,
+    });
+    if (res.ok) { window.location.href='index.html'; }
+    else { err.textContent=res.error; err.style.display=''; }
+  }
+
+  // Redirect if already logged in
+  if (SMP.auth.getSession()) window.location.href='index.html';
+</script>
+</body>
+</html>

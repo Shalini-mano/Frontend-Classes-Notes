@@ -1,0 +1,47 @@
+
+.container {
+    padding: 20px;
+
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.flex-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    width: 200px;
+    border: 2px solid skyblue;
+    padding: 20px;
+    text-align: center;
+}
+
+
+.product-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+    margin: 10px
+}
+
+.btn {
+    background-color: orange;
+    cursor: pointer;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+}

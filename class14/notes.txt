@@ -1,0 +1,21 @@
+Module contains code that be shared and reused in other javascirpt files
+(varibles, functions, objects etc)
+
+module helps us to organize the code into seperate files and improve the code reusability.... and makes application easier to maintain
+
+
+export... means making variables, functions available for use to another files
+imprort...use of those export in another file
+
+
+
+notes..
+
+promise in JS contains three states 
+1) pending.... initial state, operation still running
+2) fulfilled(resovled)... operations is completed successfully 
+3) rejected -> operation failed
+
+order placed....-> pending 
+food delivered ---> fulfilled
+restarunt cancels order ---> rejected

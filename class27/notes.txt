@@ -1,0 +1,31 @@
+Statement Management In react..
+
+
+state... 
+State is the javascript object/value that stores the data which can change over the the time and it will affects in the screen(UI)
+
+Whenever the state changes, react automatically updates(re-renders) the UI
+
+
+
+props are immutable we cant change the props
+state is mutable we can able to change the value based on the user interaction 
+
+
+State Management: Process of storing, updating, sharing and controlling the application data efficiently..
+
+
+1) local state.. stored inside one component 
+
+
+2) global state.. i want same cart to be shared to many compoents 
+
+ a) Prop drilling.. is the process of passing data(props) from the parent component to the deeply nested child components through one or more intermediate components 
+ 
+
+
+
+
+
+context API.. useContext is a hook used to consume the data provided by the context API..
+context API is the glboal state 

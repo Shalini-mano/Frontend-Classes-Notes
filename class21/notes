@@ -1,0 +1,16 @@
+// hooks: Hook is the special kind of function we can use in react
+
+// 1) useState.. if we wanted to maintain the state of the application then we can use the usestate
+
+
+// const [state, setState] = useState(initialValue);
+
+
+// state.. current state value
+// setState.. setter method used to update the state value 
+// initialValue... starting value
+
+
+// props are immuatable, we cant able to change the value
+
+// state are mutable, we can able to maintian the state of the application using use state... 

@@ -1,0 +1,9 @@
+usestate is used to maintain the state of the application....
+useState is used to store and manage the values entered by the user in the form fields.. 
+
+
+const[state, setState] = useState(initialState);
+
+state... current state 
+setState.. is the setter method used to update the state..
+initialState is nothing but starting state

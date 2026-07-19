@@ -1,0 +1,15 @@
+BrowserRouter... it enable routing in the browserROute
+
+Routes -> containter to add all the  routes 
+
+Route -> individual routes
+
+Link -> navigates b/w hte pages without refreshing the browserROute
+
+Outlet -> used to render the nested(child) routes inside the parent component
+
+useNavigate -> is used for programmatic navigation
+
+useParams -> reads the dynamic values from the URL
+
+dynamic Routing -> routing uses the URL parameters (/users/:id)

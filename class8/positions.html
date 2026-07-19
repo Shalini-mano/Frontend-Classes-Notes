@@ -1,0 +1,527 @@
+<!-- positions -->
+
+<!-- position  is used to contorl the position of the element on the page...  -->
+
+<!-- 
+static
+relative
+absolute 
+fixed
+sticky
+
+-->
+
+
+<!-- top, right, left and bottom -->
+<!-- static... is the default position of the html element -->
+
+
+<!-- <style>
+    .box {
+        background-color: lightblue;
+        padding: 20px;
+        top: 10px;
+        left: 50px;
+        bottom: 10px;
+        position: static;
+
+    }
+</style>
+
+<div class="box">
+    I love my country
+</div>
+
+<div class="box">
+    I love my country
+</div> -->
+
+<!-- position: relative..the element stays in the normal flow but 
+it can move... 
+-->
+<!-- 
+<hr />
+
+<style>
+    section {
+        background-color: orange;
+        width: 100px;
+        height: 200px;
+        position: relative;
+        left: 100px;
+        top: 50px;
+
+    }
+</style>
+
+
+<section>
+</section>
+
+
+<style>
+    .container {
+        position: relative;
+        width: 120px;
+    }
+
+    .badge {
+        background: red;
+        padding: 10px;
+        border-radius: 50%;
+        color: white;
+        position: relative;
+        top: -14px;
+        left: -5px;
+    }
+</style>
+<div class="container">
+    Inbox
+    <span class="badge">3</span>
+</div> -->
+
+
+
+<!-- position absoulute.. the element is removed from the normal flow 
+ 
+1) if it contains any positioned parent then it will position w r t the parent, if not it will position to the html page
+
+<!-- -->
+
+ <style>
+
+    .parent {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        background-color: lightblue;
+        top: 200px;
+    }
+    .child {
+        background-color: green;
+        padding: 20px;
+        position: absolute;
+        top: 50px;
+        left: 50px;
+        color: white;
+    }
+</style>
+
+
+<div class="parent">
+
+    <div class="child">
+        box
+    </div>
+
+</div> 
+
+
+
+<!-- fixed -->
+
+<style>
+    div.content {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: black;
+        color: white;
+        padding: 20px;
+    }
+
+    a {
+        color: white;
+        text-decoration: none;
+        padding: 20px;
+    }
+</style>
+
+<div class="content">
+    <a href="">Home</a>
+    <a href="">About</a>
+    <a href="">Contact</a>
+</div>
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- sticky -->
+
+<style>
+    div.content {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background-color: black;
+        color: white;
+        padding: 20px;
+    }
+
+    a {
+        color: white;
+        text-decoration: none;
+        padding: 20px;
+    }
+</style>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div class="content">
+    <a href="">Home</a>
+    <a href="">About</a>
+    <a href="">Contact</a>
+</div>
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>
+
+
+
+<div>
+    <p>Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+        publishing, and web development.Read moreLorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or
+        placeholder text commonly used in graphic design, publishing, and web development.Read more</p>
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+    Lorem ipsum (/ˌlɔː.rəm ˈɪp.səm/ LOR-əm IP-səm) is a dummy or placeholder text commonly used in graphic design,
+    publishing, and web development.Read more
+
+
+
+</div>

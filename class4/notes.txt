@@ -1,0 +1,12 @@
+array => is special variable used to store muliple values in the single variable 
+
+
+
+// let student1 = "ram";
+// let student2 = "venkat";
+// let student3 = "ravi";
+// we can store all value in one array
+
+// let students = ["ram", "venkat", "ravi"];
+// an array is an ordered collection of vlaues stored in the sinle variable 
+// arrays can store strings, numbers, boolean, objects, functions, even other arrays

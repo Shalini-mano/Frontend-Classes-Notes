@@ -1,0 +1,57 @@
+<style>
+    .card {
+        width: 200px;
+        padding: 20px;
+        margin: 10px;
+        background-color: lightblue;
+    }
+
+    .hero {
+        border-radius: 50%;
+    }
+</style>
+
+
+<div class="card">Product 1</div>
+<div class="card">Product 2</div>
+<div class="card">Product 3</div>
+<div class="card">Product 4</div>
+<div class="card">Product 5</div>
+
+
+<button onclick="submit()">Submit</button>
+
+
+<button onclick="hide()">Hide</button>
+
+
+
+<script>
+    function submit() {
+        const cards = document.getElementsByClassName("card");
+        console.log(cards);
+        // cards[0].style.backgroundColor = "orange";
+        // cards[1].style.backgroundColor = "green";
+        // cards[2].style.backgroundColor = "pink";
+        for (let i = 0; i < cards.length; i++) {
+            if (i < 2) {
+                cards[i].style.backgroundColor = "red";
+                cards[i].classList.add("hero")
+            }
+            else if (i < 4){
+                cards[i].style.backgroundColor = "green";
+                 cards[i].classList.remove("card")
+            }
+            
+        }
+    }
+
+    function hide() {
+         const cards = document.getElementsByClassName("card");
+          for (let i = 0; i < cards.length; i++) {
+           cards[i].style.display = "none";
+            
+        }
+    }
+
+</script>

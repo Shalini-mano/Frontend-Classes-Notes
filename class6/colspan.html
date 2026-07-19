@@ -1,0 +1,65 @@
+<!-- colspan is used to make a table cell span across muliple columns, one cell will occupy the space of two or more columns
+ 
+colspan = Merge columns
+
+-->
+<style>
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th,
+    td {
+        border: 1px solid black;
+    }
+</style>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th colspan="2">Marks</th>
+    </tr>
+
+    <tr>
+        <td>Venkat</td>
+        <td>HTML</td>
+        <td>90</td>
+    </tr>
+
+    <tr>
+        <td>Venkat</td>
+        <td>HTML</td>
+        <td>90</td>
+    </tr>
+</table>
+
+
+<!-- rowspan => it will merge the rows 
+
+-->
+
+<br>
+<br>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Day</th>
+    </tr>
+    <tr>
+        <td rowspan="2">RAm</td>
+        <td>Monday - Present</td>
+    </tr>
+
+    <tr>
+        <td>Tuesday - half day present</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Venkat</td>
+        <td>Monday</td>
+    </tr>
+
+    <tr>
+        <td>Tuesday</td>
+    </tr>
+</table>

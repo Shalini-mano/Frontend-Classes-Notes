@@ -1,0 +1,66 @@
+
+<!-- pseudo classes and psuedo elements 
+ 
+
+pseudo class (:)... defines the special state of the element
+psuedo element (::)... styles a specific part of the element 
+
+-->
+
+<!-- 
+
+:hover... when mouse moves over the element 
+:active... when the element is clicked
+:vistied... when the link is visited
+: link.... unvisited link
+
+-->
+
+
+<style>
+
+    a:hover {
+        background-color: orange;
+    }
+
+    a:link {
+        color: pink
+    }
+
+    a:visited {
+        color: violet
+    }
+
+    a:active {
+        color: red;
+    }
+
+    input:focus {
+        background-color: orange;
+        border: 2px solid red;
+        outline: none;
+    }
+
+    /* li:first-child {
+        color: orange
+    }
+
+    li:last-child {
+        color: green
+    } */
+
+    li:nth-child(even){
+        background-color: orange;
+    }
+</style>
+
+<a href="https://www.google.com">Google</a>
+
+<input type="text" placeholder="Enter your name">
+
+<ul>
+    <li>OPPO</li>
+    <li>ViVO</li>
+    <li>iphone</li>
+    <li>Samsung</li>
+</ul>

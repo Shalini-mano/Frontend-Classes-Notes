@@ -1,0 +1,12 @@
+useEffect hook is used to perform side effects in react components..
+
+A side effect is anything that happens outside the rendering of the ui
+
+calling an api
+setting the timers
+authetication checking.... 
+
+
+useEffect(() => {
+    
+})
